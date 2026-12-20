@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISS MULTIVERSE | Second Round</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --navy:#101d38;
+  --gold:#d9b66d;
+  --cream:#f8f5ee;
+  --ink:#202a3c;
+  --muted:#7b8493;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:36px 16px;
+  border-bottom:5px solid var(--gold);
+}
+header .star { color:var(--gold); font-size:22px; }
+header h1 {
+  margin:10px 0 5px;
+  letter-spacing:4px;
+  font-size:clamp(25px,5vw,38px);
+}
+header p {
+  margin:0;
+  color:#e4d5b5;
+  letter-spacing:2px;
+  font-size:12px;
+}
+main {
+  width:min(920px,92%);
+  margin:28px auto;
+}
+.panel {
+  background:white;
+  padding:23px;
+  border-radius:14px;
+  margin-bottom:22px;
+  box-shadow:0 5px 22px #17243a12;
+}
+h2 {
+  margin:0 0 8px;
+  color:var(--navy);
+  font-size:21px;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.delegate {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid #edf0f4;
+}
+.delegate:last-child { border-bottom:0; }
+.delegate strong { font-size:15px; }
+select {
+  padding:11px;
+  min-width:105px;
+  border:1px solid #d9dee7;
+  border-radius:8px;
+  background:white;
+  color:var(--navy);
+  font-weight:bold;
+}
+button {
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  border-radius:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+  cursor:pointer;
+  margin-top:15px;
+}
+button:disabled { opacity:.5; cursor:not-allowed; }
+.status {
+  margin-top:12px;
+  font-size:13px;
+  text-align:center;
+  color:var(--muted);
+}
+.rank {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 3px;
+  border-bottom:1px solid #edf0f4;
+  gap:12px;
+}
+.rank:last-child { border-bottom:0; }
+.rank-left { display:flex; align-items:center; gap:12px; }
+.number {
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#f1eadb;
+  color:#80632c;
+  font-weight:bold;
+}
+.points {
+  color:var(--navy);
+  font-weight:bold;
+  font-size:18px;
+}
+.activity {
+  color:var(--muted);
+  font-size:13px;
+  padding:8px 0;
+  border-bottom:1px solid #edf0f4;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+@media(max-width:480px) {
+  .panel { padding:17px; }
+  .delegate { align-items:flex-start; flex-direction:column; }
+  select { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="star">✦</div>
+  <h1>MISS MULTIVERSE</h1>
+  <p>SECOND ROUND • COUNTRY POWER OF THE YEAR</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Cast Your Votes</h2>
+    <p class="subtitle">
+      Award each delegate one score. You must use all five scores exactly once:
+      3, 5, 7, 9 and 10 points.
+    </p>
+
+    <div id="votingForm">
+      <div class="delegate">
+        <strong>Linamoon Dorski</strong>
+        <select data-name="Linamoon Dorski">
+          <option value="">Choose points</option>
+          <option value="3">3 points</option>
+          <option value="5">5 points</option>
+          <option value="7">7 points</option>
+          <option value="9">9 points</option>
+          <option value="10">10 points</option>
+        </select>
+      </div>
+
+      <div class="delegate">
+        <strong>Carol De Vill</strong>
+        <select data-name="Carol De Vill">
+          <option value="">Choose points</option>
+          <option value="3">3 points</option>
+          <option value="5">5 points</option>
+          <option value="7">7 points</option>
+          <option value="9">9 points</option>
+          <option value="10">10 points</option>
+        </select>
+      </div>
+
+      <div class="delegate">
+        <strong>Jenny Thalia Brown</strong>
+        <select data-name="Jenny Thalia Brown">
+          <option value="">Choose points</option>
+          <option value="3">3 points</option>
+          <option value="5">5 points</option>
+          <option value="7">7 points</option>
+          <option value="9">9 points</option>
+          <option value="10">10 points</option>
+        </select>
+      </div>
+
+      <div class="delegate">
+        <strong>Pawnza</strong>
+        <select data-name="Pawnza">
+          <option value="">Choose points</option>
+          <option value="3">3 points</option>
+          <option value="5">5 points</option>
+          <option value="7">7 points</option>
+          <option value="9">9 points</option>
+          <option value="10">10 points</option>
+        </select>
+      </div>
+
+      <div class="delegate">
+        <strong>Azure Jewe Royale</strong>
+        <select data-name="Azure Jewe Royale">
+          <option value="">Choose points</option>
+          <option value="3">3 points</option>
+          <option value="5">5 points</option>
+          <option value="7">7 points</option>
+          <option value="9">9 points</option>
+          <option value="10">10 points</option>
+        </select>
+      </div>
+
+      <button id="submitVote">SUBMIT MY VOTES</button>
+      <div class="status" id="voteStatus">Choose all five scores to continue.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Live Leaderboard</h2>
+    <p class="subtitle">Live aggregate scores • Updates every 10 seconds</p>
+    <div id="leaderboard">
+      <p class="status">Loading leaderboard...</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Live Voting Activity</h2>
+    <p class="subtitle">Aggregate voting totals only. Individual ballots and voter identities are not displayed.</p>
+    <div id="activity">
+      <p class="status">Waiting for voting data...</p>
+    </div>
+  </section>
+</main>
+
+<footer>MISS MULTIVERSE • SECOND ROUND • OFFICIAL VOTING</footer>
+
+<script>
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+
+const names = [
+  "Linamoon Dorski",
+  "Carol De Vill",
+  "Jenny Thalia Brown",
+  "Pawnza",
+  "Azure Jewe Royale"
+];
+
+const scores = [3, 5, 7, 9, 10];
+
+let supabaseClient = null;
+
+if (
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("PASTE_") &&
+  SUPABASE_ANON_KEY &&
+  !SUPABASE_ANON_KEY.includes("PASTE_")
+) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
+
+const statusBox = document.getElementById("voteStatus");
+const submitButton = document.getElementById("submitVote");
+
+function getBallot() {
+  const selects = [...document.querySelectorAll("select[data-name]")];
+  const ballot = {};
+
+  for (const select of selects) {
+    if (!select.value) {
+      throw new Error("Please choose a score for every delegate.");
+    }
+    ballot[select.dataset.name] = Number(select.value);
+  }
+
+  const assigned = Object.values(ballot);
+
+  if (
+    assigned.length !== 5 ||
+    new Set(assigned).size !== 5 ||
+    !scores.every(score => assigned.includes(score))
+  ) {
+    throw new Error("Use 3, 5, 7, 9 and 10 exactly once.");
+  }
+
+  return ballot;
+}
+
+submitButton.addEventListener("click", async () => {
+  try {
+    if (!supabaseClient) {
+      throw new Error("Database is not connected yet. Supabase setup is required.");
+    }
+
+    const ballot = getBallot();
+    submitButton.disabled = true;
+    statusBox.textContent = "Submitting your votes...";
+
+    const { error } = await supabaseClient.rpc(
+      "submit_second_round_ballot",
+      { p_ballot: ballot }
+    );
+
+    if (error) throw error;
+
+    statusBox.textContent = "Your votes have been submitted successfully!";
+    document.querySelectorAll("select[data-name]").forEach(select => {
+      select.value = "";
+    });
+
+    await refreshResults();
+
+  } catch (error) {
+    statusBox.textContent = error.message || "Something went wrong.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+async function refreshResults() {
+  const board = document.getElementById("leaderboard");
+  const activity = document.getElementById("activity");
+
+  if (!supabaseClient) {
+    board.innerHTML = '<p class="status">Connect Supabase to display live results.</p>';
+    activity.innerHTML = '<p class="status">Database connection required.</p>';
+    return;
+  }
+
+  const { data, error } = await supabaseClient.rpc("second_round_totals");
+
+  if (error) {
+    board.innerHTML = '<p class="status">Leaderboard unavailable. Check your database setup.</p>';
+    activity.innerHTML = '<p class="status">Voting totals unavailable.</p>';
+    return;
+  }
+
+  const totals = names.map(name => {
+    const entry = (data || []).find(row => row.delegate_name === name);
+    return {
+      name,
+      points: Number(entry?.total_points || 0),
+      votes: Number(entry?.vote_count || 0)
+    };
+  });
+
+  totals.sort((a, b) => b.points - a.points);
+
+  board.innerHTML = totals.map((item, index) => `
+    <div class="rank">
+      <div class="rank-left">
+        <div class="number">${index + 1}</div>
+        <strong>${item.name}</strong>
+      </div>
+      <div class="points">${item.points} pts</div>
+    </div>
+  `).join("");
+
+  const totalBallots = totals.reduce((sum, item) => sum + item.votes, 0);
+  const totalPoints = totals.reduce((sum, item) => sum + item.points, 0);
+
+  activity.innerHTML = `
+    <div class="activity">Total ballots received: <strong>${totalBallots}</strong></div>
+    <div class="activity">Total points awarded: <strong>${totalPoints}</strong></div>
+    <div class="activity">Last updated: <strong>${new Date().toLocaleTimeString()}</strong></div>
+  `;
+}
+
+refreshResults();
+setInterval(refreshResults, 10000);
+</script>
+
+</body>
+</html>
